@@ -1,0 +1,24 @@
+class Solution(object):
+    def findRedundantConnection(self, edges):
+        adj = [[] for i in range(len(edges)+ 1)]
+        for u, v in edges:
+            adj[u].append(v)
+            adj[v].append(u)
+        for u, v in reversed(edges):
+            adj[u].remove(v)
+            adj[v].remove(u)
+            visited = set()
+            q = deque()
+            q.append(u)
+            visited.add(u)
+            while q:
+                node = q.popleft()
+                if node == v:
+                    return [u, v]
+                for nei in adj[node]:
+                    if nei not in visited:
+                        visited.add(nei)
+                        q.append(nei)
+        return []
+
+          
