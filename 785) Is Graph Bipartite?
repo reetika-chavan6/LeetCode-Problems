@@ -1,0 +1,19 @@
+class Solution(object):
+    def isBipartite(self, graph):
+        color=[0]*(len(graph))
+        for i in range(len(graph)):
+            if color[i]==0:
+                q=deque()
+                q.append(i)
+                color[i]=1
+            while q:
+                node=q.popleft()
+                for nei in graph[node]:
+                    if color[nei]==color[node]:
+                        return False
+                    if color[nei]==0:
+                        color[nei]=-color[node]
+                        q.append(nei)
+        return True
+       
+        
