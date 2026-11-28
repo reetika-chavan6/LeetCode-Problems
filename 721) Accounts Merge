@@ -1,0 +1,39 @@
+class Solution(object):
+    def accountsMerge(self, accounts):
+        parent = {}
+        def find(x):
+            if parent[x] != x:
+                parent[x] = find(parent[x])
+            return parent[x]
+        def union(x, y):
+            px = find(x)
+            py = find(y)
+            if px != py:
+                parent[px] = py
+        # Initialize parents
+        for account in accounts:
+            for email in account[1:]:
+                parent[email] = email
+        # Merge accounts having common emails
+        for account in accounts:
+            first_email = account[1]
+            for email in account[2:]:
+                union(first_email, email)
+        # Group emails by their root parent
+        groups = {}
+        for email in parent:
+            root = find(email)
+            if root not in groups:
+                groups[root] = []
+            groups[root].append(email)
+        # Prepare final answer
+        result = []
+        for root, emails in groups.items():
+            name = ""
+            for account in accounts:
+                if root in [find(email) for email in account[1:]]:
+                    name = account[0]
+                    break
+            result.append([name] + sorted(emails))
+        return result
+        
