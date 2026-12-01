@@ -1,0 +1,27 @@
+class Solution(object):
+    def equationsPossible(self, equations):
+        parent=[i for i in range(26)]
+        def find(x):
+            if parent[x]!=x:
+                parent[x]=find(parent[x])
+            return parent[x]
+        def union(x,y):
+            px=find(x)
+            py=find(y)
+            if px!=py:
+                parent[px]=py
+        for ch in equations:
+            if ch[1]=="=":
+                x=ord(ch[0])-ord('a')
+                y=ord(ch[3])-ord('a')
+                union(x,y)
+        for ch in equations:
+            if ch[1]=="!":
+                x=ord(ch[0])-ord('a')
+                y=ord(ch[3])-ord('a')
+                if find(x)==find(y):
+                    return False
+        return True
+        
+      
+        
