@@ -1,0 +1,29 @@
+class Solution(object):
+    def shortestPathBinaryMatrix(self, grid):
+        m=len(grid)
+        n=len(grid[0])
+        directions=[(1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)]
+        q=deque()
+        if grid[0][0]!=0 or grid[m-1][n-1]!=0 :
+            return -1
+        q.append((0,0))
+        grid[0][0]=1
+        mini=1
+        while q:
+            size=len(q)
+            for _ in range(size):
+                r,c=q.popleft()
+                if r==m-1 and c==n-1:
+                    return mini
+                for dr,dc in directions:
+                    nr=dr+r
+                    nc=dc+c
+                    if 0<=nr<m and 0<=nc<n and grid[nr][nc]==0 :
+                        grid[nr][nc]=1
+                        q.append((nr,nc))
+            
+            mini+=1
+        return -1
+
+      
+        
