@@ -1,0 +1,28 @@
+class Solution(object):
+    def findCheapestPrice(self, n, flights, src, dst, k):
+        adj = [[] for _ in range(n)]
+        for u, v, w in flights:
+            adj[u].append((v, w))
+        # Best cost for each node and number of flights
+        best = [[float('inf')] * (k + 2) for _ in range(n)]
+        min_heap = []
+        best[src][0] = 0
+        heapq.heappush(min_heap, (0, src, 0))
+        while min_heap:
+            cost, node, stops = heapq.heappop(min_heap)
+            # Skip outdated entries
+            if cost > best[node][stops]:
+                continue
+            if node == dst:
+                return cost
+            if stops < k + 1:
+                for nei, wei in adj[node]:
+                    new_cost = cost + wei
+                    new_stops = stops + 1
+                    if new_cost < best[nei][new_stops]:
+                        best[nei][new_stops] = new_cost
+                        heapq.heappush(min_heap,(new_cost, nei, new_stops))
+        return -1
+
+
+        
