@@ -1,0 +1,21 @@
+class Solution(object):
+    def finalPrices(self, prices):
+        for i in range(len(prices)):
+            for j in range(i+1,len(prices)):
+                if  prices[j]<=prices[i]:
+                    prices[i]-=prices[j]
+                    break
+        return prices
+
+//or
+class Solution(object):
+    def finalPrices(self, prices):
+        stack = []
+        ans = prices[:]
+        for i in range(len(prices) - 1, -1, -1):
+            while stack and stack[-1] > prices[i]:
+                stack.pop()
+            if stack:
+                ans[i] = prices[i] - stack[-1]
+            stack.append(prices[i])
+        return ans
