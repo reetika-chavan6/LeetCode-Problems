@@ -1,0 +1,13 @@
+class Solution:
+    def getImportance(self, employees, id):
+        emp = {}
+        for e in employees:
+            emp[e.id] = e
+        def dfs(i):
+            total = emp[i].importance
+            for sub in emp[i].subordinates:
+                total += dfs(sub)
+            return total
+        return dfs(id)
+
+        
