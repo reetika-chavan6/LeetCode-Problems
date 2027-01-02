@@ -1,0 +1,22 @@
+class KthLargest(object):
+    def __init__(self, k, nums):
+        self.k=k
+        self.nums=nums
+        heapq.heapify(self.nums)
+        while len(self.nums)>self.k:
+            heapq.heappop(self.nums)
+        """
+        :type k: int
+        :type nums: List[int]
+        """
+        
+
+    def add(self, val):
+        heapq.heappush(self.nums,val)
+        if len(self.nums)>self.k:
+            heapq.heappop(self.nums)
+        return self.nums[0]
+        """
+        :type val: int
+        :rtype: int
+        """
